@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>COSMIC SHRED v4 // Калькулятор проката лыж и сноубордов</title>
+  <title>COSMIC SHRED v5 // Калькулятор проката лыж и сноубордов</title>
   <style>
     :root {
       --bg-deep: #070214;
-      --card-bg: rgba(18, 9, 44, 0.8);
+      --card-bg: rgba(18, 9, 44, 0.82);
       --neon-cyan: #00f5d4;
       --neon-pink: #ff007f;
       --neon-purple: #9b5de5;
@@ -85,7 +85,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1000px;
       margin: 0 auto;
     }
 
@@ -164,13 +164,13 @@
     .subtitle {
       color: var(--text-muted);
       font-size: 0.96rem;
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
     }
 
     .scene-banner {
       width: 100%;
-      max-height: 155px;
+      max-height: 150px;
       margin: 0 auto 22px;
       border-radius: 20px;
       overflow: hidden;
@@ -181,7 +181,7 @@
 
     .scene-banner svg {
       width: 100%;
-      height: 155px;
+      height: 150px;
       display: block;
     }
 
@@ -224,8 +224,8 @@
 
     .inputs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 16px;
     }
 
     .field {
@@ -235,10 +235,10 @@
     }
 
     label {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       color: var(--neon-cyan);
       display: flex;
       justify-content: space-between;
@@ -247,17 +247,17 @@
 
     label span.unit {
       color: var(--neon-lime);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
     input[type="number"], select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 12px;
       border: 1.5px solid rgba(155, 93, 229, 0.6);
-      background: rgba(9, 4, 26, 0.85);
+      background: rgba(9, 4, 26, 0.88);
       color: #ffffff;
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 700;
       outline: none;
       transition: all 0.2s ease;
@@ -282,7 +282,7 @@
 
     .results-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 18px;
       margin-bottom: 22px;
     }
@@ -310,6 +310,18 @@
       right: 0;
       height: 4px;
       background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+    }
+
+    .gear-card.stance-card {
+      grid-column: 1 / -1;
+      border: 1.5px solid var(--neon-cyan);
+      box-shadow: 0 0 24px rgba(0, 245, 212, 0.2);
+      background: linear-gradient(135deg, rgba(12, 34, 58, 0.92), rgba(16, 8, 42, 0.95));
+    }
+
+    .gear-card.stance-card::before {
+      height: 5px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green), var(--neon-lime));
     }
 
     .gear-card.din-card {
@@ -350,6 +362,7 @@
       align-items: baseline;
       padding: 8px 0;
       border-bottom: 1px dashed rgba(184, 163, 216, 0.2);
+      gap: 10px;
     }
 
     .metric-row:last-of-type {
@@ -362,10 +375,11 @@
     }
 
     .metric-value {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 900;
       color: var(--neon-cyan);
       text-shadow: 0 0 10px rgba(0, 245, 212, 0.4);
+      text-align: right;
     }
 
     .metric-value.pink {
@@ -376,6 +390,46 @@
     .metric-value.lime {
       color: var(--neon-lime);
       text-shadow: 0 0 10px rgba(254, 228, 64, 0.4);
+    }
+
+    .metric-value.green {
+      color: var(--neon-green);
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.45);
+    }
+
+    .stance-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .stance-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .board-diagram-box {
+      background: rgba(6, 3, 18, 0.78);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .board-diagram-box svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .board-caption {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 6px;
     }
 
     .card-note {
@@ -600,11 +654,11 @@
         <button class="about-btn" id="openAboutBtn" type="button">👽 О проекте / Amen144spb</button>
       </div>
       <h1>COSMIC SHRED КАЛЬКУЛЯТОР</h1>
-      <p class="subtitle">Мгновенный расчёт длины сноуборда, беговых и горных лыж, палок и безопасного усилия креплений (DIN)</p>
+      <p class="subtitle">Подбор сноуборда, горных и беговых лыж, палок, углов стойки, смещения центра (Setback) и креплений DIN</p>
     </header>
 
     <div class="scene-banner" aria-hidden="true">
-      <svg viewBox="0 0 960 155" preserveAspectRatio="xMidYMid slice">
+      <svg viewBox="0 0 960 150" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="psySky" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#17043a"/>
@@ -625,10 +679,10 @@
           </radialGradient>
         </defs>
 
-        <rect width="960" height="155" fill="url(#psySky)"/>
+        <rect width="960" height="150" fill="url(#psySky)"/>
 
-        <circle cx="150" cy="44" r="22" fill="#ff007f" opacity="0.85"/>
-        <ellipse cx="150" cy="44" rx="44" ry="8" fill="none" stroke="#fee440" stroke-width="3" transform="rotate(-18 150 44)"/>
+        <circle cx="150" cy="42" r="22" fill="#ff007f" opacity="0.85"/>
+        <ellipse cx="150" cy="42" rx="44" ry="8" fill="none" stroke="#fee440" stroke-width="3" transform="rotate(-18 150 42)"/>
 
         <circle cx="80" cy="24" r="2" fill="#00f5d4"/>
         <circle cx="260" cy="28" r="2.5" fill="#fee440"/>
@@ -636,24 +690,24 @@
         <circle cx="620" cy="32" r="2" fill="#00f5d4"/>
         <circle cx="890" cy="26" r="2.5" fill="#fee440"/>
 
-        <polygon points="0,155 140,50 310,155" fill="url(#neonMountain1)" opacity="0.85"/>
-        <polygon points="210,155 410,36 610,155" fill="url(#neonMountain2)" opacity="0.8"/>
-        <polygon points="510,155 720,46 960,155" fill="url(#neonMountain1)" opacity="0.85"/>
+        <polygon points="0,150 140,48 310,150" fill="url(#neonMountain1)" opacity="0.85"/>
+        <polygon points="210,150 410,34 610,150" fill="url(#neonMountain2)" opacity="0.8"/>
+        <polygon points="510,150 720,44 960,150" fill="url(#neonMountain1)" opacity="0.85"/>
 
-        <polygon points="780,42 725,155 835,155" fill="url(#ufoBeam)"/>
-        <ellipse cx="780" cy="40" rx="34" ry="10" fill="#9b5de5" stroke="#00f5d4" stroke-width="2"/>
-        <path d="M764,37 C764,23 796,23 796,37 Z" fill="#00f5d4" opacity="0.85"/>
-        <circle cx="762" cy="41" r="2.5" fill="#fee440"/>
-        <circle cx="780" cy="43" r="2.5" fill="#ff007f"/>
-        <circle cx="798" cy="41" r="2.5" fill="#fee440"/>
+        <polygon points="780,40 725,150 835,150" fill="url(#ufoBeam)"/>
+        <ellipse cx="780" cy="38" rx="34" ry="10" fill="#9b5de5" stroke="#00f5d4" stroke-width="2"/>
+        <path d="M764,35 C764,21 796,21 796,35 Z" fill="#00f5d4" opacity="0.85"/>
+        <circle cx="762" cy="39" r="2.5" fill="#fee440"/>
+        <circle cx="780" cy="41" r="2.5" fill="#ff007f"/>
+        <circle cx="798" cy="39" r="2.5" fill="#fee440"/>
 
-        <g transform="translate(395, 110) rotate(-14)">
+        <g transform="translate(395, 106) rotate(-14)">
           <rect x="-24" y="16" width="48" height="6" rx="3" fill="#fee440"/>
           <circle cx="0" cy="-4" r="6" fill="#00f5d4"/>
           <path d="M-8,4 L8,4 L5,16 L-5,16 Z" fill="#ff007f"/>
         </g>
 
-        <g transform="translate(555, 116) rotate(12)">
+        <g transform="translate(555, 112) rotate(12)">
           <line x1="-22" y1="18" x2="26" y2="18" stroke="#00f5d4" stroke-width="3" stroke-linecap="round"/>
           <circle cx="0" cy="-4" r="6" fill="#fee440"/>
           <path d="M-6,4 L6,4 L4,17 L-4,17 Z" fill="#9b5de5"/>
@@ -682,7 +736,25 @@
           <select id="levelInput">
             <option value="1" selected>Новичок / Прокат (стандарт)</option>
             <option value="2">Средний (уверенно по трассам)</option>
-            <option value="3">Продвинутый / Скоростной</option>
+            <option value="3">Продвинутый / Эксперт</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="styleInput">Стиль и уклон <span class="unit">рельеф</span></label>
+          <select id="styleInput">
+            <option value="allmountain" selected>Универсал / Подготовленная трасса</option>
+            <option value="freestyle">Парк / Фристайл (свитч, трюки)</option>
+            <option value="carving">Крутой уклон / Скоростной карвинг</option>
+            <option value="freeride">Фрирайд / Пухляк (глубокий снег)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="stanceFootInput">Ведущая нога <span class="unit">стойка</span></label>
+          <select id="stanceFootInput">
+            <option value="regular" selected>Regular (левая нога спереди)</option>
+            <option value="goofy">Goofy (правая нога спереди)</option>
           </select>
         </div>
 
@@ -699,6 +771,7 @@
     </section>
 
     <section class="results-grid" id="resultsSection">
+      <!-- Snowboard -->
       <article class="gear-card">
         <div class="card-header">
           <span class="card-icon">🛸</span>
@@ -712,9 +785,10 @@
           <span class="metric-label">Оптимальная ростовка:</span>
           <span class="metric-value lime" id="sbIdeal">155 см</span>
         </div>
-        <p class="card-note">Базовый ориентир проката: <strong>рост − 20 см</strong> (до уровня подбородка) с небольшой поправкой на вес и уровень катания.</p>
+        <p class="card-note" id="sbNote">База проката: <strong>рост − 20 см</strong>. Для парка доска короче для вращений, для пухляка и крутых склонов — длиннее для стабильности и всплытия.</p>
       </article>
 
+      <!-- Alpine Skis -->
       <article class="gear-card">
         <div class="card-header">
           <span class="card-icon">⛷️</span>
@@ -728,9 +802,10 @@
           <span class="metric-label">Длина горнолыжных палок:</span>
           <span class="metric-value pink" id="alpinePoleLength">120 см</span>
         </div>
-        <p class="card-note">Для проката и новичков горные лыжи берутся примерно на <strong>15–20 см ниже роста</strong> (для лёгкой управляемости), палки — рост × 0.7 (шаг 5 см).</p>
+        <p class="card-note" id="alpineNote">На пологих трассах лыжи берутся на <strong>15–20 см ниже роста</strong>, для крутых склонов, карвинга и пухляка — длиннее (ближе к росту).</p>
       </article>
 
+      <!-- Cross-country Skis -->
       <article class="gear-card">
         <div class="card-header">
           <span class="card-icon">🌌</span>
@@ -747,6 +822,64 @@
         <p class="card-note">Классика: лыжи <strong>+20 см к росту</strong>, палки −30 см. Конёк: лыжи <strong>+10 см к росту</strong>, палки −20 см.</p>
       </article>
 
+      <!-- Snowboard Bindings Setup (Angles, Setback, Stance Width) -->
+      <article class="gear-card stance-card">
+        <div class="card-header">
+          <span class="card-icon">🧭</span>
+          <h2 class="card-title">Настройка креплений сноуборда (углы, стойка и смещение центра)</h2>
+        </div>
+
+        <div class="stance-layout">
+          <div>
+            <div class="metric-row">
+              <span class="metric-label">Тип стойки и углы (Перед / Зад):</span>
+              <span class="metric-value green" id="bindingAngles">+15° / −6° (Duck)</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Смещение центра (Setback):</span>
+              <span class="metric-value lime" id="bindingSetback">0 мм (по центру доски)</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-label">Ширина стойки (между центрами):</span>
+              <span class="metric-value" id="bindingWidth">54 см</span>
+            </div>
+            <p class="card-note" id="stanceNote">
+              <strong>Настройка под стиль:</strong> Универсальная «утиная» стойка (+15° / −6°) по центру доски обеспечивает лёгкий контроль кантов на трассе и при обучении.
+            </p>
+          </div>
+
+          <div class="board-diagram-box">
+            <svg viewBox="0 0 340 125" aria-label="Схема углов креплений сноуборда">
+              <!-- Board outline -->
+              <rect x="18" y="34" width="304" height="58" rx="29" fill="rgba(155, 93, 229, 0.25)" stroke="#00f5d4" stroke-width="2.5"/>
+              <!-- Geometric center line -->
+              <line x1="170" y1="22" x2="170" y2="104" stroke="#b8a3d8" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <text x="170" y="16" fill="#b8a3d8" font-size="9" text-anchor="middle" font-family="sans-serif">ЦЕНТР ДОСКИ</text>
+
+              <!-- Nose & Tail labels -->
+              <text id="noseLabel" x="302" y="25" fill="#00ff88" font-size="10" font-weight="bold" text-anchor="end" font-family="sans-serif">НОС (ВПЕРЁД) →</text>
+              <text id="tailLabel" x="38" y="25" fill="#ff007f" font-size="10" font-weight="bold" text-anchor="start" font-family="sans-serif">ХВОСТ</text>
+
+              <!-- Left binding -->
+              <g id="leftBindingGroup" transform="translate(115, 63) rotate(-6)">
+                <rect x="-12" y="-21" width="24" height="42" rx="5" fill="rgba(255, 0, 127, 0.35)" stroke="#ff007f" stroke-width="2"/>
+                <line x1="0" y1="0" x2="0" y2="-24" stroke="#fee440" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <text id="leftAngleText" x="115" y="116" fill="#fee440" font-size="11" font-weight="bold" text-anchor="middle" font-family="sans-serif">−6°</text>
+
+              <!-- Right binding -->
+              <g id="rightBindingGroup" transform="translate(225, 63) rotate(15)">
+                <rect x="-12" y="-21" width="24" height="42" rx="5" fill="rgba(0, 255, 136, 0.35)" stroke="#00ff88" stroke-width="2"/>
+                <line x1="0" y1="0" x2="0" y2="-24" stroke="#fee440" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <text id="rightAngleText" x="225" y="116" fill="#00ff88" font-size="11" font-weight="bold" text-anchor="middle" font-family="sans-serif">+15°</text>
+            </svg>
+            <div class="board-caption" id="diagramCaption">Вид сверху • Стойка Regular (нос справа)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DIN Binding Settings -->
       <article class="gear-card din-card">
         <div class="card-header">
           <span class="card-icon">👽</span>
@@ -778,7 +911,7 @@
         </div>
 
         <p class="card-note">
-          <strong>Как это работает:</strong> Пружина в носке и пятке крепления выставляется на рассчитанное число <strong>DIN</strong>. Если лыжа уткнётся в сугроб или резко скрутится при падении, пружина разожмётся и мгновенно отстегнёт ботинок, защищая ноги от переломов и разрыва связок.
+          <strong>Как это работает:</strong> Пружина в носке и пятке крепления выставляется на рассчитанное число <strong>DIN</strong> (с учётом выбранного стиля и крутизны уклона). Если лыжа уткнётся в сугроб или резко скрутится при падении, пружина разожмётся и мгновенно отстегнёт ботинок, защищая ноги от переломов.
         </p>
       </article>
     </section>
@@ -786,7 +919,7 @@
     <section class="author-footer-card">
       <div class="author-title">Автор проекта: <strong>Жека Гриб (Amen144spb)</strong></div>
       <p class="app-desc-text">
-        <strong>COSMIC SHRED RENTAL CALCULATOR</strong> — веб-калькулятор для пунктов проката зимнего снаряжения: автоматический подбор длины сноуборда, горных и беговых лыж, палок и безопасной затяжки креплений (DIN) по росту и весу райдера.
+        <strong>COSMIC SHRED RENTAL CALCULATOR</strong> — веб-калькулятор для пунктов проката зимнего снаряжения: автоматический подбор длины сноуборда, горных и беговых лыж, палок, углов и смещения креплений, а также безопасной затяжки DIN по росту, весу и стилю катания.
       </p>
       <div class="github-block">
         <div>GitHub / Контакты:</div>
@@ -804,7 +937,7 @@
       <div class="author-title" id="modalAuthorTitle">Автор проекта: <strong>Жека Гриб (Amen144spb)</strong></div>
       <div class="modal-program-name">COSMIC SHRED RENTAL CALCULATOR</div>
       <p class="modal-desc">
-        Интерактивный калькулятор подбора ростовки сноуборда, беговых и горных лыж, палок, а также настройки шкалы срабатывания креплений (DIN) для защиты ног при падениях.
+        Интерактивный калькулятор подбора ростовки сноуборда, беговых и горных лыж, палок, углов стойки, смещения центра (Setback) и шкалы срабатывания креплений (DIN).
       </p>
       <div class="github-block">
         <div>GitHub / Контакты:</div>
@@ -819,10 +952,18 @@
       return Math.round(val / step) * step;
     }
 
+    function formatSignedDeg(deg) {
+      if (deg > 0) return `+${deg}°`;
+      if (deg < 0) return `−${Math.abs(deg)}°`;
+      return `0°`;
+    }
+
     function calculateGear() {
       const h = parseFloat(document.getElementById('heightInput').value);
       const w = parseFloat(document.getElementById('weightInput').value);
       const level = parseInt(document.getElementById('levelInput').value, 10);
+      const style = document.getElementById('styleInput').value;
+      const foot = document.getElementById('stanceFootInput').value;
       const ageGroup = document.getElementById('ageInput').value;
       const errorMsg = document.getElementById('errorMsg');
 
@@ -835,30 +976,43 @@
       const expectedWeight = Math.max(20, h - 105);
       const weightDiff = w - expectedWeight;
 
-      let sbBase = h - 20 + (weightDiff * 0.2);
-      if (level === 2) sbBase += 2;
-      if (level === 3) sbBase += 5;
+      // 1. Snowboard length with style/slope adjustment
+      let sbStyleAdj = 0;
+      if (style === 'freestyle') sbStyleAdj = -4;
+      if (style === 'carving') sbStyleAdj = 3;
+      if (style === 'freeride') sbStyleAdj = 6;
 
-      const sbOpt = Math.max(95, Math.min(172, Math.round(sbBase)));
+      let sbBase = h - 20 + (weightDiff * 0.2) + sbStyleAdj;
+      if (level === 2) sbBase += 2;
+      if (level === 3) sbBase += 4;
+
+      const sbOpt = Math.max(95, Math.min(175, Math.round(sbBase)));
       const sbMin = Math.max(90, sbOpt - 2);
-      const sbMax = Math.min(175, sbOpt + 2);
+      const sbMax = Math.min(178, sbOpt + 2);
 
       document.getElementById('sbLength').textContent = `${sbMin} – ${sbMax} см`;
       document.getElementById('sbIdeal').textContent = `${sbOpt} см`;
 
+      // 2. Alpine skis & poles with style/slope adjustment
       let skiShift = -20;
       if (level === 2) skiShift = -15;
       if (level === 3) skiShift = -10;
+
+      if (style === 'freestyle') skiShift -= 3;
+      if (style === 'carving') skiShift += 5;
+      if (style === 'freeride') skiShift += 8;
+
       skiShift += Math.max(-4, Math.min(4, Math.round(weightDiff * 0.12)));
 
-      const alpineOpt = Math.max(80, Math.min(190, Math.round(h + skiShift)));
+      const alpineOpt = Math.max(80, Math.min(195, Math.round(h + skiShift)));
       const alpineMin = Math.max(75, alpineOpt - 2);
-      const alpineMax = Math.min(195, alpineOpt + 3);
+      const alpineMax = Math.min(198, alpineOpt + 3);
       const alpinePoles = Math.max(70, Math.min(145, roundToStep(h * 0.70, 5)));
 
       document.getElementById('alpineSkiLength').textContent = `${alpineMin} – ${alpineMax} см`;
       document.getElementById('alpinePoleLength').textContent = `${alpinePoles} см`;
 
+      // 3. Cross-country skis & poles
       const xcClassicSki = Math.max(100, Math.min(210, roundToStep(h + 20, 5)));
       const xcClassicPoles = Math.max(75, Math.min(175, roundToStep(h - 30, 5)));
 
@@ -868,6 +1022,101 @@
       document.getElementById('xcClassic').textContent = `${xcClassicSki} см / ${xcClassicPoles} см`;
       document.getElementById('xcSkate').textContent = `${xcSkateSki} см / ${xcSkatePoles} см`;
 
+      // 4. Snowboard Stance: Angles, Setback, Width & Visual SVG update
+      let frontDeg = 15;
+      let backDeg = -6;
+      let stanceName = 'Duck / Универсал';
+      let setbackMm = 0;
+      let stanceDesc = 'Универсальная «утиная» стойка (+15° / −6°) по центру доски обеспечивает лёгкий контроль кантов на трассе и при обучении.';
+
+      if (style === 'freestyle') {
+        frontDeg = 15;
+        backDeg = -15;
+        stanceName = 'Twin Duck / Парк';
+        setbackMm = 0;
+        stanceDesc = 'Симметричная стойка (+15° / −15°) строго по центру (0 мм) для одинаково удобного катания в своей стойке и в свитче.';
+      } else if (style === 'carving') {
+        frontDeg = level === 3 ? 24 : 21;
+        backDeg = level === 3 ? 9 : 6;
+        stanceName = 'Forward / Карвинг';
+        setbackMm = 10;
+        stanceDesc = 'Направленная стойка вперёд (обе ноги в плюс) с небольшим смещением назад (10 мм) для агрессивной закантовки на крутых уклонах.';
+      } else if (style === 'freeride') {
+        frontDeg = 18;
+        backDeg = -3;
+        stanceName = 'Directional / Фрирайд';
+        setbackMm = 25;
+        stanceDesc = 'Смещение креплений к хвосту (Setback 25 мм) разгружает нос доски, не давая ей зарываться в глубоком снегу и на крутых склонах.';
+      } else if (level >= 2) {
+        frontDeg = 15;
+        backDeg = -9;
+        stanceName = 'All-Mountain Duck';
+        setbackMm = 10;
+        stanceDesc = 'Универсальная стойка для трассы с лёгким смещением назад (10 мм) для стабильности на скорости и при переходе на крутые участки.';
+      }
+
+      const stanceWidth = Math.max(36, Math.min(64, Math.round(h * 0.31)));
+
+      document.getElementById('bindingAngles').textContent =
+        `${formatSignedDeg(frontDeg)} / ${formatSignedDeg(backDeg)} (${stanceName})`;
+      document.getElementById('bindingSetback').textContent =
+        setbackMm === 0 ? '0 мм (по центру доски)' : `−${setbackMm} мм к хвосту`;
+      document.getElementById('bindingWidth').textContent = `${stanceWidth} см`;
+      document.getElementById('stanceNote').innerHTML = `<strong>Настройка под стиль:</strong> ${stanceDesc}`;
+
+      // Update SVG diagram according to Regular / Goofy and Setback
+      const shiftPx = Math.round(setbackMm * 0.55);
+      const leftBinding = document.getElementById('leftBindingGroup');
+      const rightBinding = document.getElementById('rightBindingGroup');
+      const leftText = document.getElementById('leftAngleText');
+      const rightText = document.getElementById('rightAngleText');
+      const noseLabel = document.getElementById('noseLabel');
+      const tailLabel = document.getElementById('tailLabel');
+      const caption = document.getElementById('diagramCaption');
+
+      if (foot === 'regular') {
+        // Nose is on the RIGHT, tail is on the LEFT; setback shifts bindings LEFT
+        const lX = 115 - shiftPx;
+        const rX = 225 - shiftPx;
+        leftBinding.setAttribute('transform', `translate(${lX}, 63) rotate(${backDeg})`);
+        rightBinding.setAttribute('transform', `translate(${rX}, 63) rotate(${frontDeg})`);
+        leftText.setAttribute('x', lX);
+        rightText.setAttribute('x', rX);
+        leftText.textContent = formatSignedDeg(backDeg);
+        rightText.textContent = formatSignedDeg(frontDeg);
+        leftText.setAttribute('fill', '#ff007f');
+        rightText.setAttribute('fill', '#00ff88');
+
+        noseLabel.setAttribute('x', '302');
+        noseLabel.setAttribute('text-anchor', 'end');
+        noseLabel.textContent = 'НОС (ВПЕРЁД) →';
+        tailLabel.setAttribute('x', '38');
+        tailLabel.setAttribute('text-anchor', 'start');
+        tailLabel.textContent = 'ХВОСТ';
+        caption.textContent = 'Вид сверху • Стойка Regular (левая нога впереди, нос справа)';
+      } else {
+        // Goofy: Nose is on the LEFT, tail is on the RIGHT; setback shifts bindings RIGHT
+        const lX = 115 + shiftPx;
+        const rX = 225 + shiftPx;
+        leftBinding.setAttribute('transform', `translate(${lX}, 63) rotate(${-frontDeg})`);
+        rightBinding.setAttribute('transform', `translate(${rX}, 63) rotate(${-backDeg})`);
+        leftText.setAttribute('x', lX);
+        rightText.setAttribute('x', rX);
+        leftText.textContent = formatSignedDeg(frontDeg);
+        rightText.textContent = formatSignedDeg(backDeg);
+        leftText.setAttribute('fill', '#00ff88');
+        rightText.setAttribute('fill', '#ff007f');
+
+        noseLabel.setAttribute('x', '38');
+        noseLabel.setAttribute('text-anchor', 'start');
+        noseLabel.textContent = '← НОС (ВПЕРЁД)';
+        tailLabel.setAttribute('x', '302');
+        tailLabel.setAttribute('text-anchor', 'end');
+        tailLabel.textContent = 'ХВОСТ';
+        caption.textContent = 'Вид сверху • Стойка Goofy (правая нога впереди, нос слева)';
+      }
+
+      // 5. ISO 11088 DIN Release Setting Approximation
       const weightTable = [
         { maxW: 13, code: 1 },
         { maxW: 17, code: 2 },
@@ -900,6 +1149,7 @@
 
       if (level === 2) baseCode += 1;
       if (level === 3) baseCode += 2;
+      if (style === 'carving' || style === 'freeride') baseCode += 1;
       if (ageGroup === 'senior') baseCode -= 1;
 
       baseCode = Math.max(1, Math.min(15, baseCode));
@@ -920,7 +1170,7 @@
       document.getElementById('dinBar').style.width = `${barPercent}%`;
     }
 
-    document.querySelectorAll('#heightInput, #weightInput, #levelInput, #ageInput').forEach(el => {
+    document.querySelectorAll('#heightInput, #weightInput, #levelInput, #styleInput, #stanceFootInput, #ageInput').forEach(el => {
       el.addEventListener('input', calculateGear);
       el.addEventListener('change', calculateGear);
     });
