@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COSMIC SHRED v4 // Калькулятор проката лыж и сноубордов</title>
+  <style>
+    :root {
+      --bg-deep: #070214;
+      --card-bg: rgba(18, 9, 44, 0.8);
+      --neon-cyan: #00f5d4;
+      --neon-pink: #ff007f;
+      --neon-purple: #9b5de5;
+      --neon-lime: #fee440;
+      --neon-green: #00ff88;
+      --text-main: #f3e8ff;
+      --text-muted: #b8a3d8;
+      --border-glow: rgba(0, 245, 212, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding: 24px 16px 48px;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(155, 93, 229, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(255, 0, 127, 0.28) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(0, 245, 212, 0.25) 0%, transparent 50%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.02) 0px,
+          rgba(255, 255, 255, 0.02) 1px,
+          transparent 1px,
+          transparent 36px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.02) 0px,
+          rgba(255, 255, 255, 0.02) 1px,
+          transparent 1px,
+          transparent 36px
+        );
+    }
+
+    .psychedelic-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      z-index: -1;
+      opacity: 0.55;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: conic-gradient(from 90deg, #ff007f, #9b5de5, #00f5d4, #ff007f);
+      top: -80px;
+      left: -60px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: conic-gradient(from 180deg, #00f5d4, #fee440, #ff007f, #00f5d4);
+      bottom: -100px;
+      right: -80px;
+      animation-delay: -6s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { transform: translate(30px, -25px) rotate(120deg) scale(1.12); }
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ufo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(155, 93, 229, 0.2);
+      border: 1px solid var(--neon-purple);
+      color: var(--neon-cyan);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      box-shadow: 0 0 15px rgba(155, 93, 229, 0.4);
+    }
+
+    .about-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 255, 136, 0.14);
+      border: 1px solid var(--neon-green);
+      color: var(--neon-green);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(0, 255, 136, 0.28);
+      transition: all 0.2s ease;
+    }
+
+    .about-btn:hover {
+      background: rgba(0, 255, 136, 0.28);
+      box-shadow: 0 0 18px rgba(0, 255, 136, 0.55);
+      transform: translateY(-1px);
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-lime), var(--neon-pink), var(--neon-cyan));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineGradient 5s linear infinite;
+      margin-bottom: 6px;
+    }
+
+    @keyframes shineGradient {
+      to { background-position: 200% center; }
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .scene-banner {
+      width: 100%;
+      max-height: 155px;
+      margin: 0 auto 22px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 0 28px rgba(0, 245, 212, 0.18), inset 0 0 20px rgba(255, 0, 127, 0.25);
+      background: linear-gradient(180deg, #130430 0%, #24084d 60%, #0d1b3e 100%);
+    }
+
+    .scene-banner svg {
+      width: 100%;
+      height: 155px;
+      display: block;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glow);
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(155, 93, 229, 0.2);
+      margin-bottom: 22px;
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--neon-lime);
+      margin-bottom: 14px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon-lime);
+      box-shadow: 0 0 10px var(--neon-lime);
+      animation: pulseDot 1.6s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--neon-cyan);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    label span.unit {
+      color: var(--neon-lime);
+      font-size: 0.8rem;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(155, 93, 229, 0.6);
+      background: rgba(9, 4, 26, 0.85);
+      color: #ffffff;
+      font-size: 1.08rem;
+      font-weight: 700;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    input[type="number"]:focus, select:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.45);
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 0, 127, 0.18);
+      border: 1px solid var(--neon-pink);
+      color: #ff85c0;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .gear-card {
+      background: linear-gradient(145deg, rgba(24, 11, 58, 0.88), rgba(11, 5, 31, 0.92));
+      border: 1px solid rgba(155, 93, 229, 0.5);
+      border-radius: 18px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gear-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--neon-cyan);
+    }
+
+    .gear-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+    }
+
+    .gear-card.din-card {
+      grid-column: 1 / -1;
+      border: 1.5px solid var(--neon-pink);
+      box-shadow: 0 0 26px rgba(255, 0, 127, 0.25);
+      background: linear-gradient(135deg, rgba(42, 8, 56, 0.9), rgba(14, 7, 38, 0.95));
+    }
+
+    .gear-card.din-card::before {
+      height: 5px;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-lime), var(--neon-cyan));
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-icon {
+      font-size: 1.65rem;
+      filter: drop-shadow(0 0 8px rgba(0, 245, 212, 0.6));
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(184, 163, 216, 0.2);
+    }
+
+    .metric-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .metric-label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .metric-value {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 10px rgba(0, 245, 212, 0.4);
+    }
+
+    .metric-value.pink {
+      color: var(--neon-pink);
+      text-shadow: 0 0 12px rgba(255, 0, 127, 0.5);
+    }
+
+    .metric-value.lime {
+      color: var(--neon-lime);
+      text-shadow: 0 0 10px rgba(254, 228, 64, 0.4);
+    }
+
+    .card-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.28);
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+
+    .din-scale-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(7, 2, 20, 0.72);
+      border: 1px solid rgba(255, 0, 127, 0.4);
+    }
+
+    .din-header-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .din-big {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--neon-lime);
+      text-shadow: 0 0 16px rgba(254, 228, 64, 0.65);
+    }
+
+    .din-bar-track {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .din-bar-fill {
+      height: 100%;
+      width: 35%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-lime), var(--neon-pink));
+      box-shadow: 0 0 12px var(--neon-pink);
+      transition: width 0.35s ease;
+    }
+
+    .din-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .safety-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(0, 245, 212, 0.15);
+      border: 1px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .author-footer-card {
+      margin-top: 26px;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: rgba(5, 16, 12, 0.88);
+      border: 1.5px solid var(--neon-green);
+      box-shadow: 0 0 22px rgba(0, 255, 136, 0.2), inset 0 0 18px rgba(0, 255, 136, 0.08);
+      text-align: center;
+      font-family: 'Consolas', 'Courier New', monospace;
+    }
+
+    .author-title {
+      color: #a3e635;
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+    }
+
+    .author-title strong {
+      color: var(--neon-green);
+      text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+    }
+
+    .app-desc-text {
+      color: #c8facc;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      max-width: 680px;
+      margin: 0 auto 14px;
+    }
+
+    .github-block {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #a3e635;
+    }
+
+    .github-link {
+      display: inline-block;
+      margin-top: 4px;
+      color: var(--neon-green);
+      text-decoration: none;
+      border-bottom: 1.5px dashed var(--neon-green);
+      padding-bottom: 2px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .github-link:hover {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+      text-shadow: 0 0 10px var(--neon-green);
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: #06120e;
+      border: 1.5px solid var(--neon-green);
+      border-radius: 18px;
+      padding: 26px 24px;
+      text-align: center;
+      font-family: 'Consolas', 'Courier New', monospace;
+      box-shadow: 0 0 36px rgba(0, 255, 136, 0.32);
+      animation: modalPop 0.2s ease-out;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-box .author-title {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .modal-program-name {
+      color: var(--neon-cyan);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-shadow: 0 0 8px rgba(0, 245, 212, 0.5);
+    }
+
+    .modal-desc {
+      color: #c8facc;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .btn-close-modal {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1.5px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-close-modal:hover {
+      background: rgba(0, 245, 212, 0.16);
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.45);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 16px;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="psychedelic-orb orb-1"></div>
+  <div class="psychedelic-orb orb-2"></div>
+
+  <div class="container">
+    <header>
+      <div class="top-bar">
+        <div class="ufo-badge">🛸 GALACTIC RENTAL LAB // INTERPLANETARY SNOW GEAR</div>
+        <button class="about-btn" id="openAboutBtn" type="button">👽 О проекте / Amen144spb</button>
+      </div>
+      <h1>COSMIC SHRED КАЛЬКУЛЯТОР</h1>
+      <p class="subtitle">Мгновенный расчёт длины сноуборда, беговых и горных лыж, палок и безопасного усилия креплений (DIN)</p>
+    </header>
+
+    <div class="scene-banner" aria-hidden="true">
+      <svg viewBox="0 0 960 155" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="psySky" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#17043a"/>
+            <stop offset="50%" stop-color="#3a0866"/>
+            <stop offset="100%" stop-color="#0b1e48"/>
+          </linearGradient>
+          <linearGradient id="neonMountain1" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ff007f"/>
+            <stop offset="100%" stop-color="#1b063b"/>
+          </linearGradient>
+          <linearGradient id="neonMountain2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#00f5d4"/>
+            <stop offset="100%" stop-color="#0f072b"/>
+          </linearGradient>
+          <radialGradient id="ufoBeam" cx="50%" cy="0%" r="100%">
+            <stop offset="0%" stop-color="#fee440" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#00f5d4" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="960" height="155" fill="url(#psySky)"/>
+
+        <circle cx="150" cy="44" r="22" fill="#ff007f" opacity="0.85"/>
+        <ellipse cx="150" cy="44" rx="44" ry="8" fill="none" stroke="#fee440" stroke-width="3" transform="rotate(-18 150 44)"/>
+
+        <circle cx="80" cy="24" r="2" fill="#00f5d4"/>
+        <circle cx="260" cy="28" r="2.5" fill="#fee440"/>
+        <circle cx="420" cy="20" r="2" fill="#ff007f"/>
+        <circle cx="620" cy="32" r="2" fill="#00f5d4"/>
+        <circle cx="890" cy="26" r="2.5" fill="#fee440"/>
+
+        <polygon points="0,155 140,50 310,155" fill="url(#neonMountain1)" opacity="0.85"/>
+        <polygon points="210,155 410,36 610,155" fill="url(#neonMountain2)" opacity="0.8"/>
+        <polygon points="510,155 720,46 960,155" fill="url(#neonMountain1)" opacity="0.85"/>
+
+        <polygon points="780,42 725,155 835,155" fill="url(#ufoBeam)"/>
+        <ellipse cx="780" cy="40" rx="34" ry="10" fill="#9b5de5" stroke="#00f5d4" stroke-width="2"/>
+        <path d="M764,37 C764,23 796,23 796,37 Z" fill="#00f5d4" opacity="0.85"/>
+        <circle cx="762" cy="41" r="2.5" fill="#fee440"/>
+        <circle cx="780" cy="43" r="2.5" fill="#ff007f"/>
+        <circle cx="798" cy="41" r="2.5" fill="#fee440"/>
+
+        <g transform="translate(395, 110) rotate(-14)">
+          <rect x="-24" y="16" width="48" height="6" rx="3" fill="#fee440"/>
+          <circle cx="0" cy="-4" r="6" fill="#00f5d4"/>
+          <path d="M-8,4 L8,4 L5,16 L-5,16 Z" fill="#ff007f"/>
+        </g>
+
+        <g transform="translate(555, 116) rotate(12)">
+          <line x1="-22" y1="18" x2="26" y2="18" stroke="#00f5d4" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="0" cy="-4" r="6" fill="#fee440"/>
+          <path d="M-6,4 L6,4 L4,17 L-4,17 Z" fill="#9b5de5"/>
+          <line x1="6" y1="6" x2="18" y2="20" stroke="#ffffff" stroke-width="1.5"/>
+        </g>
+      </svg>
+    </div>
+
+    <section class="panel">
+      <div class="live-indicator">
+        <span class="live-dot"></span> Автопересчёт в реальном времени при вводе
+      </div>
+      <div class="inputs-grid">
+        <div class="field">
+          <label for="heightInput">Рост райдера <span class="unit">см</span></label>
+          <input type="number" id="heightInput" min="90" max="230" value="175" step="1" placeholder="Например, 175">
+        </div>
+
+        <div class="field">
+          <label for="weightInput">Вес райдера <span class="unit">кг</span></label>
+          <input type="number" id="weightInput" min="15" max="180" value="72" step="1" placeholder="Например, 72">
+        </div>
+
+        <div class="field">
+          <label for="levelInput">Уровень катания <span class="unit">опыт</span></label>
+          <select id="levelInput">
+            <option value="1" selected>Новичок / Прокат (стандарт)</option>
+            <option value="2">Средний (уверенно по трассам)</option>
+            <option value="3">Продвинутый / Скоростной</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="ageInput">Возрастная группа <span class="unit">для DIN</span></label>
+          <select id="ageInput">
+            <option value="standard" selected>От 10 до 49 лет</option>
+            <option value="senior">50 лет и старше / до 9 лет</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="error-msg" id="errorMsg">Введите корректный рост (90–230 см) и вес (15–180 кг).</div>
+    </section>
+
+    <section class="results-grid" id="resultsSection">
+      <article class="gear-card">
+        <div class="card-header">
+          <span class="card-icon">🛸</span>
+          <h2 class="card-title">Сноуборд</h2>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Рекомендуемый диапазон:</span>
+          <span class="metric-value" id="sbLength">153 – 157 см</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Оптимальная ростовка:</span>
+          <span class="metric-value lime" id="sbIdeal">155 см</span>
+        </div>
+        <p class="card-note">Базовый ориентир проката: <strong>рост − 20 см</strong> (до уровня подбородка) с небольшой поправкой на вес и уровень катания.</p>
+      </article>
+
+      <article class="gear-card">
+        <div class="card-header">
+          <span class="card-icon">⛷️</span>
+          <h2 class="card-title">Горные лыжи и палки</h2>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Длина горных лыж:</span>
+          <span class="metric-value" id="alpineSkiLength">153 – 158 см</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Длина горнолыжных палок:</span>
+          <span class="metric-value pink" id="alpinePoleLength">120 см</span>
+        </div>
+        <p class="card-note">Для проката и новичков горные лыжи берутся примерно на <strong>15–20 см ниже роста</strong> (для лёгкой управляемости), палки — рост × 0.7 (шаг 5 см).</p>
+      </article>
+
+      <article class="gear-card">
+        <div class="card-header">
+          <span class="card-icon">🌌</span>
+          <h2 class="card-title">Беговые лыжи и палки</h2>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Классический ход (лыжи / палки):</span>
+          <span class="metric-value" id="xcClassic">195 см / 145 см</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Коньковый ход (лыжи / палки):</span>
+          <span class="metric-value lime" id="xcSkate">185 см / 155 см</span>
+        </div>
+        <p class="card-note">Классика: лыжи <strong>+20 см к росту</strong>, палки −30 см. Конёк: лыжи <strong>+10 см к росту</strong>, палки −20 см.</p>
+      </article>
+
+      <article class="gear-card din-card">
+        <div class="card-header">
+          <span class="card-icon">👽</span>
+          <h2 class="card-title">Настройка весов на креплениях (шкала DIN — защита от переломов)</h2>
+        </div>
+        <span class="safety-badge">🛡️ Механизм аварийного отстёгивания ботинка при критической нагрузке</span>
+
+        <div class="din-scale-box">
+          <div class="din-header-flex">
+            <div>
+              <div class="metric-label">Значение на шкале пружины (носок и пятка):</div>
+              <div class="din-big" id="dinValue">4.75 DIN</div>
+            </div>
+            <div style="text-align: right;">
+              <div class="metric-label">Эквивалент метки на шкале креплений:</div>
+              <div class="metric-value pink" id="dinWeightEq">метка ~48 кг (деление 4.75)</div>
+            </div>
+          </div>
+
+          <div class="din-bar-track">
+            <div class="din-bar-fill" id="dinBar"></div>
+          </div>
+          <div class="din-ticks">
+            <span>0.75 (Дети / Лайт)</span>
+            <span>4.0</span>
+            <span>8.0</span>
+            <span>12.0+ (Профи)</span>
+          </div>
+        </div>
+
+        <p class="card-note">
+          <strong>Как это работает:</strong> Пружина в носке и пятке крепления выставляется на рассчитанное число <strong>DIN</strong>. Если лыжа уткнётся в сугроб или резко скрутится при падении, пружина разожмётся и мгновенно отстегнёт ботинок, защищая ноги от переломов и разрыва связок.
+        </p>
+      </article>
+    </section>
+
+    <section class="author-footer-card">
+      <div class="author-title">Автор проекта: <strong>Жека Гриб (Amen144spb)</strong></div>
+      <p class="app-desc-text">
+        <strong>COSMIC SHRED RENTAL CALCULATOR</strong> — веб-калькулятор для пунктов проката зимнего снаряжения: автоматический подбор длины сноуборда, горных и беговых лыж, палок и безопасной затяжки креплений (DIN) по росту и весу райдера.
+      </p>
+      <div class="github-block">
+        <div>GitHub / Контакты:</div>
+        <a class="github-link" href="https://github.com/Amen144spb" target="_blank" rel="noopener noreferrer">github.com/Amen144spb</a>
+      </div>
+    </section>
+
+    <footer>
+      Расчёт носит справочный характер • Перед выходом на склон проверьте срабатывание креплений у мастера проката
+    </footer>
+  </div>
+
+  <div class="modal-overlay" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="modalAuthorTitle">
+    <div class="modal-box">
+      <div class="author-title" id="modalAuthorTitle">Автор проекта: <strong>Жека Гриб (Amen144spb)</strong></div>
+      <div class="modal-program-name">COSMIC SHRED RENTAL CALCULATOR</div>
+      <p class="modal-desc">
+        Интерактивный калькулятор подбора ростовки сноуборда, беговых и горных лыж, палок, а также настройки шкалы срабатывания креплений (DIN) для защиты ног при падениях.
+      </p>
+      <div class="github-block">
+        <div>GitHub / Контакты:</div>
+        <a class="github-link" href="https://github.com/Amen144spb" target="_blank" rel="noopener noreferrer">github.com/Amen144spb</a>
+      </div>
+      <button class="btn-close-modal" id="closeAboutBtn" type="button">ЗАКРЫТЬ</button>
+    </div>
+  </div>
+
+  <script>
+    function roundToStep(val, step) {
+      return Math.round(val / step) * step;
+    }
+
+    function calculateGear() {
+      const h = parseFloat(document.getElementById('heightInput').value);
+      const w = parseFloat(document.getElementById('weightInput').value);
+      const level = parseInt(document.getElementById('levelInput').value, 10);
+      const ageGroup = document.getElementById('ageInput').value;
+      const errorMsg = document.getElementById('errorMsg');
+
+      if (isNaN(h) || isNaN(w) || h < 90 || h > 230 || w < 15 || w > 180) {
+        errorMsg.style.display = 'block';
+        return;
+      }
+      errorMsg.style.display = 'none';
+
+      const expectedWeight = Math.max(20, h - 105);
+      const weightDiff = w - expectedWeight;
+
+      let sbBase = h - 20 + (weightDiff * 0.2);
+      if (level === 2) sbBase += 2;
+      if (level === 3) sbBase += 5;
+
+      const sbOpt = Math.max(95, Math.min(172, Math.round(sbBase)));
+      const sbMin = Math.max(90, sbOpt - 2);
+      const sbMax = Math.min(175, sbOpt + 2);
+
+      document.getElementById('sbLength').textContent = `${sbMin} – ${sbMax} см`;
+      document.getElementById('sbIdeal').textContent = `${sbOpt} см`;
+
+      let skiShift = -20;
+      if (level === 2) skiShift = -15;
+      if (level === 3) skiShift = -10;
+      skiShift += Math.max(-4, Math.min(4, Math.round(weightDiff * 0.12)));
+
+      const alpineOpt = Math.max(80, Math.min(190, Math.round(h + skiShift)));
+      const alpineMin = Math.max(75, alpineOpt - 2);
+      const alpineMax = Math.min(195, alpineOpt + 3);
+      const alpinePoles = Math.max(70, Math.min(145, roundToStep(h * 0.70, 5)));
+
+      document.getElementById('alpineSkiLength').textContent = `${alpineMin} – ${alpineMax} см`;
+      document.getElementById('alpinePoleLength').textContent = `${alpinePoles} см`;
+
+      const xcClassicSki = Math.max(100, Math.min(210, roundToStep(h + 20, 5)));
+      const xcClassicPoles = Math.max(75, Math.min(175, roundToStep(h - 30, 5)));
+
+      const xcSkateSki = Math.max(100, Math.min(195, roundToStep(h + 10, 5)));
+      const xcSkatePoles = Math.max(80, Math.min(180, roundToStep(h - 20, 5)));
+
+      document.getElementById('xcClassic').textContent = `${xcClassicSki} см / ${xcClassicPoles} см`;
+      document.getElementById('xcSkate').textContent = `${xcSkateSki} см / ${xcSkatePoles} см`;
+
+      const weightTable = [
+        { maxW: 13, code: 1 },
+        { maxW: 17, code: 2 },
+        { maxW: 21, code: 3 },
+        { maxW: 25, code: 4 },
+        { maxW: 30, code: 5 },
+        { maxW: 35, code: 6 },
+        { maxW: 41, code: 7 },
+        { maxW: 48, code: 8 },
+        { maxW: 57, code: 9 },
+        { maxW: 66, code: 10 },
+        { maxW: 78, code: 11 },
+        { maxW: 94, code: 12 },
+        { maxW: 999, code: 13 }
+      ];
+
+      const heightTable = [
+        { maxH: 148, code: 8 },
+        { maxH: 157, code: 9 },
+        { maxH: 166, code: 10 },
+        { maxH: 178, code: 11 },
+        { maxH: 194, code: 12 },
+        { maxH: 999, code: 13 }
+      ];
+
+      const wCode = weightTable.find(row => w <= row.maxW).code;
+      const hCode = heightTable.find(row => h <= row.maxH).code;
+
+      let baseCode = Math.min(wCode, hCode);
+
+      if (level === 2) baseCode += 1;
+      if (level === 3) baseCode += 2;
+      if (ageGroup === 'senior') baseCode -= 1;
+
+      baseCode = Math.max(1, Math.min(15, baseCode));
+
+      const dinValues = [
+        0.75, 1.0, 1.25, 1.5, 1.75, 2.25, 2.75, 3.25,
+        4.0, 4.75, 5.5, 6.5, 7.5, 8.5, 10.0
+      ];
+
+      const din = dinValues[baseCode - 1];
+      const formattedDin = din % 1 === 0 ? din.toFixed(1) : din.toString();
+      const approxScaleKg = Math.round(din * 10);
+
+      document.getElementById('dinValue').textContent = `${formattedDin} DIN`;
+      document.getElementById('dinWeightEq').textContent = `метка ~${approxScaleKg} кг (деление ${formattedDin})`;
+
+      const barPercent = Math.min(100, Math.max(6, (din / 12) * 100));
+      document.getElementById('dinBar').style.width = `${barPercent}%`;
+    }
+
+    document.querySelectorAll('#heightInput, #weightInput, #levelInput, #ageInput').forEach(el => {
+      el.addEventListener('input', calculateGear);
+      el.addEventListener('change', calculateGear);
+    });
+
+    const aboutModal = document.getElementById('aboutModal');
+    document.getElementById('openAboutBtn').addEventListener('click', () => {
+      aboutModal.classList.add('open');
+    });
+    document.getElementById('closeAboutBtn').addEventListener('click', () => {
+      aboutModal.classList.remove('open');
+    });
+    aboutModal.addEventListener('click', (e) => {
+      if (e.target === aboutModal) {
+        aboutModal.classList.remove('open');
+      }
+    });
+
+    calculateGear();
+  </script>
+</body>
+</html>
