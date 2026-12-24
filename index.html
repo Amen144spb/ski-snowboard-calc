@@ -858,8 +858,8 @@
       <div class="field">
         <label class="field-label" for="stance">Ведущая нога <span>стойка</span></label>
         <select id="stance" onchange="calculateAll()">
-          <option value="regular" selected>Regular (левая нога спереди)</option>
-          <option value="goofy">Goofy (правая нога спереди)</option>
+          <option value="regular" selected>Goofy (правая нога спереди)</option>
+          <option value="goofy">Regular (левая нога спереди)</option>
         </select>
       </div>
 
@@ -1281,7 +1281,7 @@
       tailEl.textContent = 'ХВОСТ';
       noseEl.setAttribute('x', '402');
       noseEl.textContent = 'НОС (ВПЕРЁД) →';
-      capEl.textContent = 'Вид сверху • Стойка Regular (левая нога впереди, нос справа)';
+      capEl.textContent = 'Вид сверху • Стойка Goofy (правая нога впереди, нос справа)';
 
       const lx = 170 - shift;
       const rx = 290 - shift;
@@ -1296,7 +1296,7 @@
       noseEl.textContent = '← НОС (ВПЕРЁД)';
       tailEl.setAttribute('x', '412');
       tailEl.textContent = 'ХВОСТ';
-      capEl.textContent = 'Вид сверху • Стойка Goofy (правая нога впереди, нос слева)';
+      capEl.textContent = 'Вид сверху • Стойка Regular (левая нога впереди, нос слева)';
 
       const lx = 170 + shift;
       const rx = 290 + shift;
