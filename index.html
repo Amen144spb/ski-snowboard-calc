@@ -136,47 +136,47 @@
     box-shadow: 0 0 16px rgba(57, 255, 20, 0.65);
   }
 
-  /* Заголовок */
+  /* Заголовок (сужен по вертикали) */
   .hero {
     text-align: center;
     background: linear-gradient(135deg, rgba(24, 12, 56, 0.9), rgba(9, 24, 44, 0.9));
     border: 1px solid rgba(176, 38, 255, 0.55);
     border-radius: 20px;
-    padding: 24px 20px 0 20px;
-    margin-bottom: 20px;
+    padding: 12px 18px 12px 18px;
+    margin-bottom: 18px;
     box-shadow: 0 0 28px rgba(176, 38, 255, 0.2);
     overflow: hidden;
   }
 
   .hero h1 {
-    font-size: 1.9rem;
+    font-size: 1.68rem;
     letter-spacing: 2px;
     text-transform: uppercase;
     background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan), var(--neon-pink));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
   }
 
   .hero-sub {
-    font-size: 0.96rem;
+    font-size: 0.9rem;
     color: var(--text-main);
-    max-width: 720px;
-    margin: 0 auto 12px auto;
+    max-width: 760px;
+    margin: 0 auto 8px auto;
   }
 
   .live-badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 5px 14px;
+    padding: 4px 12px;
     border-radius: 999px;
     background: rgba(57, 255, 20, 0.12);
     border: 1px solid rgba(57, 255, 20, 0.45);
     color: var(--neon-green);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
 
   .live-dot {
@@ -193,11 +193,101 @@
     50% { opacity: 0.4; transform: scale(0.75); }
   }
 
-  .alien-svg-banner {
-    width: calc(100% + 40px);
-    margin-left: -20px;
-    height: 60px;
+  .scene-banner {
+    width: 100%;
+    max-height: 112px;
+    margin: 0 auto;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 245, 212, 0.45);
+    box-shadow: 0 0 28px rgba(0, 245, 212, 0.18), inset 0 0 20px rgba(255, 0, 127, 0.25);
+    background: linear-gradient(180deg, #130430 0%, #24084d 60%, #0d1b3e 100%);
+  }
+
+  .scene-banner svg {
+    width: 100%;
+    height: 112px;
     display: block;
+  }
+
+  @keyframes rideBoarder {
+    0% {
+      transform: translate(310px, 76px) rotate(19deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    50% {
+      transform: translate(420px, 115px) rotate(17deg);
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(535px, 156px) rotate(19deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes rideSkier {
+    0% {
+      transform: translate(675px, 74px) rotate(-17deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    50% {
+      transform: translate(565px, 114px) rotate(-15deg);
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(450px, 156px) rotate(-17deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes rideLeftSkier {
+    0% {
+      transform: translate(115px, 78px) rotate(22deg);
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+    88% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(275px, 155px) rotate(22deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes ufoHover {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .anim-boarder {
+    animation: rideBoarder 4.6s linear infinite;
+  }
+
+  .anim-skier {
+    animation: rideSkier 4.2s linear infinite;
+    animation-delay: -1.6s;
+  }
+
+  .anim-left-skier {
+    animation: rideLeftSkier 5.4s linear infinite;
+    animation-delay: -0.8s;
+  }
+
+  .anim-ufo {
+    animation: ufoHover 3s ease-in-out infinite;
   }
 
   /* Блок ввода параметров */
@@ -290,6 +380,12 @@
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.42);
     position: relative;
     overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .gear-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--neon-cyan);
   }
 
   .gear-card::before {
@@ -655,19 +751,76 @@
       Автопересчёт в реальном времени при вводе
     </div>
 
-    <svg class="alien-svg-banner" viewBox="0 0 1140 60" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="mGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#b026ff" stop-opacity="0.45"/>
-          <stop offset="50%" stop-color="#00f3ff" stop-opacity="0.4"/>
-          <stop offset="100%" stop-color="#ff007f" stop-opacity="0.45"/>
-        </linearGradient>
-      </defs>
-      <polygon points="0,60 160,15 340,60" fill="url(#mGrad1)" stroke="#00f3ff" stroke-width="1.2"/>
-      <polygon points="260,60 460,8 660,60" fill="rgba(57,255,20,0.18)" stroke="#39ff14" stroke-width="1.2"/>
-      <polygon points="560,60 780,18 980,60" fill="url(#mGrad1)" stroke="#ff007f" stroke-width="1.2"/>
-      <polygon points="880,60 1030,12 1140,60" fill="rgba(0,243,255,0.2)" stroke="#00f3ff" stroke-width="1.2"/>
-    </svg>
+    <div class="scene-banner" aria-hidden="true">
+      <svg viewBox="0 0 960 150" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="psySky" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#17043a"/>
+            <stop offset="50%" stop-color="#3a0866"/>
+            <stop offset="100%" stop-color="#0b1e48"/>
+          </linearGradient>
+          <linearGradient id="neonMountain1" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ff007f"/>
+            <stop offset="100%" stop-color="#1b063b"/>
+          </linearGradient>
+          <linearGradient id="neonMountain2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#00f5d4"/>
+            <stop offset="100%" stop-color="#0f072b"/>
+          </linearGradient>
+          <radialGradient id="ufoBeam" cx="50%" cy="0%" r="100%">
+            <stop offset="0%" stop-color="#fee440" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#00f5d4" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect width="960" height="150" fill="url(#psySky)"/>
+
+        <circle cx="150" cy="42" r="22" fill="#ff007f" opacity="0.85"/>
+        <ellipse cx="150" cy="42" rx="44" ry="8" fill="none" stroke="#fee440" stroke-width="3" transform="rotate(-18 150 42)"/>
+
+        <circle cx="80" cy="24" r="2" fill="#00f5d4"/>
+        <circle cx="260" cy="28" r="2.5" fill="#fee440"/>
+        <circle cx="420" cy="20" r="2" fill="#ff007f"/>
+        <circle cx="620" cy="32" r="2" fill="#00f5d4"/>
+        <circle cx="890" cy="26" r="2.5" fill="#fee440"/>
+
+        <polygon points="0,150 140,48 310,150" fill="url(#neonMountain1)" opacity="0.85"/>
+        <polygon points="210,150 410,34 610,150" fill="url(#neonMountain2)" opacity="0.8"/>
+        <polygon points="510,150 720,44 960,150" fill="url(#neonMountain1)" opacity="0.85"/>
+
+        <g class="anim-ufo">
+          <polygon points="780,40 725,150 835,150" fill="url(#ufoBeam)"/>
+          <ellipse cx="780" cy="38" rx="34" ry="10" fill="#9b5de5" stroke="#00f5d4" stroke-width="2"/>
+          <path d="M764,35 C764,21 796,21 796,35 Z" fill="#00f5d4" opacity="0.85"/>
+          <circle cx="762" cy="39" r="2.5" fill="#fee440"/>
+          <circle cx="780" cy="41" r="2.5" fill="#ff007f"/>
+          <circle cx="798" cy="39" r="2.5" fill="#fee440"/>
+        </g>
+
+        <!-- Лыжник 1 (левая гора, спускается вправо) -->
+        <g class="anim-left-skier">
+          <line x1="-22" y1="18" x2="26" y2="18" stroke="#00f5d4" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="0" cy="-4" r="6" fill="#fee440"/>
+          <path d="M-6,4 L6,4 L4,17 L-4,17 Z" fill="#39ff14"/>
+          <line x1="5" y1="6" x2="-15" y2="18" stroke="#ffffff" stroke-width="1.5"/>
+        </g>
+
+        <!-- Сноубордист (центральная гора, спускается вправо) -->
+        <g class="anim-boarder">
+          <rect x="-24" y="16" width="48" height="6" rx="3" fill="#fee440"/>
+          <circle cx="0" cy="-4" r="6" fill="#00f5d4"/>
+          <path d="M-8,4 L8,4 L5,16 L-5,16 Z" fill="#ff007f"/>
+        </g>
+
+        <!-- Лыжник 2 (правая гора, спускается влево) -->
+        <g class="anim-skier">
+          <line x1="-26" y1="18" x2="22" y2="18" stroke="#00f5d4" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="0" cy="-4" r="6" fill="#fee440"/>
+          <path d="M-6,4 L6,4 L4,17 L-4,17 Z" fill="#9b5de5"/>
+          <line x1="-6" y1="6" x2="16" y2="18" stroke="#ffffff" stroke-width="1.5"/>
+        </g>
+      </svg>
+    </div>
   </header>
 
   <!-- Панель ввода параметров -->
@@ -705,8 +858,8 @@
       <div class="field">
         <label class="field-label" for="stance">Ведущая нога <span>стойка</span></label>
         <select id="stance" onchange="calculateAll()">
-          <option value="regular" selected>Goofy (правая нога спереди)</option>
-          <option value="goofy">Regular (левая нога спереди)</option>
+          <option value="regular" selected>Regular (левая нога спереди)</option>
+          <option value="goofy">Goofy (правая нога спереди)</option>
         </select>
       </div>
 
@@ -833,7 +986,7 @@
           <line x1="230" y1="16" x2="230" y2="72" stroke="rgba(255,255,255,0.3)" stroke-dasharray="4 3"/>
 
           <!-- Левое крепление -->
-          <g id="svgBindLeft" transform="translate(170, 44) rotate(-6)">
+          <g id="svgBindLeft" transform="translate(170, 44) rotate(6)">
             <rect x="-13" y="-18" width="26" height="36" rx="5" fill="rgba(5, 8, 20, 0.88)" stroke="#ff007f" stroke-width="2"/>
             <line x1="0" y1="-18" x2="0" y2="18" stroke="#ff007f" stroke-width="1.5"/>
           </g>
@@ -1128,7 +1281,7 @@
       tailEl.textContent = 'ХВОСТ';
       noseEl.setAttribute('x', '402');
       noseEl.textContent = 'НОС (ВПЕРЁД) →';
-      capEl.textContent = 'Вид сверху • Стойка Regular (нос справа)';
+      capEl.textContent = 'Вид сверху • Стойка Regular (левая нога впереди, нос справа)';
 
       const lx = 170 - shift;
       const rx = 290 - shift;
@@ -1143,7 +1296,7 @@
       noseEl.textContent = '← НОС (ВПЕРЁД)';
       tailEl.setAttribute('x', '412');
       tailEl.textContent = 'ХВОСТ';
-      capEl.textContent = 'Вид сверху • Стойка Goofy (нос слева)';
+      capEl.textContent = 'Вид сверху • Стойка Goofy (правая нога впереди, нос слева)';
 
       const lx = 170 + shift;
       const rx = 290 + shift;
